@@ -1,4 +1,4 @@
-#!/usr/bin/bash
+#!/bin/bash
 
 readonly PORT=8080
 
@@ -61,7 +61,7 @@ function ejs {
     while true; do
         if [[ "${curStat}" == "${newStat}" ]]; then
             gitRev="$(git log --format=%h -n1)"
-            newStat="$(stat -c%Z package.json) $(stat -c%Z ./src/index.ejs) ${gitRev}"
+            newStat="$(stat -f%Z package.json) $(stat -f%Z ./src/index.ejs) ${gitRev}"
         else
             npx ejs ./src/index.ejs --output-file .dev/index.html \
                 --rm-whitespace --strict \

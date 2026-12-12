@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/env bash
 
 cd "$(dirname $0)"
 cd "$(git rev-parse --show-toplevel)"
