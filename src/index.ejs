@@ -4,7 +4,7 @@ const PRODUCTION = process.env['NODE_ENV'] === 'production';
 const PACKAGE = locals;
 
 const VERSION = PRODUCTION ? PACKAGE.version : `development ${locals.gitRev}`;
-const ORIGIN = PRODUCTION ? `https://${locals.domain}` : `http://localhost:${locals.port}`;
+const ORIGIN = PRODUCTION ? locals.siteUrl : `http://localhost:${locals.port}`;
 
 const SCRIPTS = [
   {
@@ -18,7 +18,7 @@ const SCRIPTS = [
     percent: 40,
   },
   {
-    prod: "/bundle.js",
+    prod: "bundle.js",
     dev: "/bundle.js",
     percent: 40,
   },
@@ -38,7 +38,8 @@ _%>
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="<%= ORIGIN %>/" />
     <meta name="twitter:image:src" property="og:image" itemprop="image primaryImageOfPage" content="<%= ORIGIN %>/icon-md.png" />
-    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div id="Root">

@@ -2,15 +2,15 @@
 
 ![Blueprint Logo](resources/icon/160x160.png)
 
-Blueprint is modern new tetris board-editing tool for practicing, sharing setups,
-analyzing situations, and more. It is intended to be a successor to the popular tool known
-as [fumen][fumen].
+This is a fork of Blueprint featuring TETR.IO's SRS+ kick table.
 
-## Local development
+The bash scripts were modified as necessary to work on macOS. Development is untested on other platforms but may still work on Linux.
 
-This repo includes a script [dev.bash](scripts/dev.bash) to automatically set up a [http
-server][http-server-npm] to test the app. The script probably only works on linux, and
-will automatically rebuild when changes are detected:
+## Local Development
+
+You may need to install Homebrew packages `node`, `wget`, and `imagemagick`.
+
+This repo includes a script [dev.bash](scripts/dev.bash) to automatically set up a [http server][http-server-npm] to test the app. The script will automatically rebuild when changes are detected:
 
     $ ./scripts/dev.bash
     + ...
@@ -20,27 +20,13 @@ will automatically rebuild when changes are detected:
     Compiled src/style/index.scss to .dev/index.css.
     Sass is watching for changes. Press Ctrl-C to stop.
 
-The server most likely hosts on `localhost:8080`. Bear in mind, the dev server is *NOT*
-production ready!
+The server most likely hosts on `localhost:8080`. Bear in mind, the dev server is *NOT* production ready!
 
 ## Deployment
 
-Blueprint is deployed with nginx running on debian. You can use the
-[dist.bash](scripts/dist.bash) script to build a `.deb` package in the `dist/` folder,
-which can then be used to set up the website.
+Run [dist.bash](scripts/dist.bash) with the site URL to build a static site in `dist/`:
 
-    $ ./scripts/dist.bash
-    + ...
-    + (omitted)
-    + ...
-    dpkg-deb: building package 'blueprint-web' in 'dist/blueprint-web_0.0.1-0_all.deb'.
-    + ...
-    $ scp ./dist/blueprint-web_0.0.1-0_all.deb talisoftware:
-    $ ssh talisoftware
-    talisoftware# apt install ./blueprint-web_0.0.1-0_all.deb
-    ... (omitted) ...
-    talisoftware# ln -s ../sites-available/blueprint /etc/nginx/sites-enabled
-    talisoftware# systemctl restart nginx
+    $ ./scripts/dist.bash https://example.com/project
 
 [bp]: https://bp.tali.software/
 [fumen]: http://fumen.zui.jp/

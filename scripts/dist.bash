@@ -1,15 +1,21 @@
-#!/bin/env bash
-
-readonly DOMAIN=bp.tali.software
+#!/usr/bin/env bash
 
 cd "$(dirname $0)"
 cd "$(git rev-parse --show-toplevel)"
 
-pkg="blueprint-web"
-dsc="Blueprint website configuration"
-mtr="$(jq -r .author < package.json)"
-ver="$(jq -r .version < package.json)"
-rev=${1:-0}
+if [[ $# -ne 1 || -z "$1" ]]; then
+    printf 'Usage: %s <site-url>\n' "$0" >&2
+    exit 2
+fi
+
+site_url="${1%/}"
+if [[ ! "${site_url}" =~ ^https?://[^/?#]+(/[^?#]*)?$ ]]; then
+    printf '%s: site URL must be an absolute HTTP(S) URL without a query or fragment\n' "$0" >&2
+    exit 2
+fi
+while [[ "${site_url}" == */ ]]; do
+    site_url="${site_url%/}"
+done
 
 tmpdir=
 
@@ -21,8 +27,8 @@ function cleanup {
 trap cleanup EXIT
 set -ex
 
-tmpdir="$(mktemp -d blueprint.XXXXXXXXXXXX)"
-root="${tmpdir}/root"
+tmpdir="$(mktemp -d "${TMPDIR:-/tmp}/blueprint.XXXXXXXXXXXX")"
+site="${tmpdir}/site"
 
 export NODE_ENV=production
 
@@ -44,28 +50,28 @@ npx sass ./src/style/index.scss "${tmpdir}/style.css" \
 npx ejs ./src/index.ejs --output-file "${tmpdir}/index.html" \
     --data-file ./package.json \
     --rm-whitespace --strict \
-    "domain=${DOMAIN}"
+    "siteUrl=${site_url}"
 
-www="${root}/usr/share/blueprint-web/www"
-mkdir -p "${www}" "${root}/etc/nginx/sites-available"
-install -m 644 "${tmpdir}/app.js" "${www}/bundle.js"
-install -m 644 "${tmpdir}/style.css" "${www}/style.css"
-install -m 644 "${tmpdir}/index.html" "${www}/index.html"
-install -m 644 "resources/icon/16x16.ico" "${www}/favicon.ico"
-install -m 644 "resources/icon/160x160.png" "${www}/icon-md.png"
-install -m 644 "src/nginx.conf" "${root}/etc/nginx/sites-available/blueprint"
+mkdir -p "${site}/survey"
+install -m 644 "${tmpdir}/app.js" "${site}/bundle.js"
+install -m 644 "${tmpdir}/style.css" "${site}/style.css"
+install -m 644 "${tmpdir}/index.html" "${site}/index.html"
+install -m 644 "resources/icon/16x16.ico" "${site}/favicon.ico"
+install -m 644 "resources/icon/160x160.png" "${site}/icon-md.png"
+cat > "${site}/survey/index.html" <<'EOF'
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="refresh" content="0;url=https://forms.gle/fV8hTspJm4DcJifS7">
+    <title>Redirecting</title>
+  </head>
+  <body>
+    <p>Redirecting to the <a href="https://forms.gle/fV8hTspJm4DcJifS7">survey</a>.</p>
+  </body>
+</html>
+EOF
 
-ctl="${root}/DEBIAN/control"
-mkdir -p "${root}/DEBIAN"
-install -m 755 "src/postinst.bash" "${root}/DEBIAN/postinst"
-echo "Package: ${pkg}" > "${ctl}"
-echo "Version: ${ver}" >> "${ctl}"
-echo "Maintainer: ${mtr}" >> "${ctl}"
-echo "Description: ${dsc}" >> "${ctl}"
-echo "Architecture: all" >> "${ctl}"
-echo "Depends: nginx-core" >> "${ctl}"
-
-deb="dist/${pkg}_${ver}-${rev}_all.deb"
 mkdir -p dist
-dpkg-deb --root-owner-group -b "${root}" "${deb}"
+cp -R "${site}/." dist/
 
