@@ -52,6 +52,14 @@ export const Main = ({}) => {
         case 'new-page': action.newPage(); break;
         case 'del-page': action.delPage(); break;
         case 'toggle': action.togglePiece(); break;
+        case 'color0': setPalette(p => p.setColor('g')); break;
+        case 'color1': setPalette(p => p.setColor('Z')); break;
+        case 'color2': setPalette(p => p.setColor('L')); break;
+        case 'color3': setPalette(p => p.setColor('O')); break;
+        case 'color4': setPalette(p => p.setColor('S')); break;
+        case 'color5': setPalette(p => p.setColor('I')); break;
+        case 'color6': setPalette(p => p.setColor('J')); break;
+        case 'color7': setPalette(p => p.setColor('T')); break;
 
         default: dispatchStacker(a); break;
         }

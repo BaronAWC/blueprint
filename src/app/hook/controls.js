@@ -4,10 +4,10 @@ import { Handling } from '../model/handling'
 const DEFAULT_KEYMAP = new Keymap(function*() {
     yield ['undo', Key.get('Ctrl-Z')];
     yield ['redo', Key.get('Ctrl-Y')];
-    yield ['tab1', Key.get('1')];
-    yield ['tab2', Key.get('2')];
-    yield ['tab3', Key.get('3')];
-    yield ['tab4', Key.get('4')];
+    // yield ['tab1', Key.get('1')];
+    // yield ['tab2', Key.get('2')];
+    // yield ['tab3', Key.get('3')];
+    // yield ['tab4', Key.get('4')];
     yield ['reset', Key.get('R')];
     yield ['left', Key.get('Left')];
     yield ['right', Key.get('Right')];
@@ -18,6 +18,14 @@ const DEFAULT_KEYMAP = new Keymap(function*() {
     yield ['lock', Key.get('Space')];
     yield ['hold', Key.get('LeftShift')];
     yield ['toggle', Key.get('Enter')];
+    yield ['color0', Key.get('\`')];
+    yield ['color1', Key.get('1')];
+    yield ['color2', Key.get('2')];
+    yield ['color3', Key.get('3')];
+    yield ['color4', Key.get('4')];
+    yield ['color5', Key.get('5')];
+    yield ['color6', Key.get('6')];
+    yield ['color7', Key.get('7')];
 }());
 
 const DEFAULT_HANDLING = new Handling(183, 16, 16);
