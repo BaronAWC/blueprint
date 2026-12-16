@@ -19,8 +19,8 @@ Flow.Draw = class {
         }
     }
 
-    drawOn(playfield, pos) {
-        return playfield.setCells(this._cells(pos));
+    drawOn(playfield, pos, options) {
+        return playfield.setCells(this._cells(pos), options);
     }
 
     _cells({ x, y }) {
@@ -111,12 +111,12 @@ Edit.TOGGLE_PIECE = pageEdit({
     }
 });
 
-Edit.draw = (palette, pos) => pageEdit({
+Edit.draw = (palette, pos, options) => pageEdit({
     description: 'draw blocks',
     flowType: Flow.Draw,
     initFlow: doc => new Flow.Draw(palette, doc.current.playfield, pos),
     apply(page, flow) {
-        let playfield = flow.drawOn(page.playfield, pos);
+        let playfield = flow.drawOn(page.playfield, pos, options);
         if (playfield === page.playfield) {
             return page;
         }

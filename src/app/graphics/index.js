@@ -90,7 +90,6 @@ export class BoardGraphics {
                 break;
 
             case 'mousedown':
-                console.log(evt.button);
                 down = (pos !== null);
                 break;
 
@@ -99,9 +98,11 @@ export class BoardGraphics {
                 break;
         }
 
+        let options = { mouseButton: evt.button };
+
         if (this._cursor.down !== down) {
             if (down) {
-                this.onDragStart && this.onDragStart(pos);
+                this.onDragStart && this.onDragStart(pos, options);
             } else {
                 this.onDragEnd && this.onDragEnd();
             }
@@ -111,7 +112,7 @@ export class BoardGraphics {
                 
         if (!posEquals(this._cursor.pos, pos)) {
             if (pos && down) {
-                this.onDrag && this.onDrag(pos);             
+                this.onDrag && this.onDrag(pos, options);             
             }
             this._cursor.pos = pos;
             this.repaint();

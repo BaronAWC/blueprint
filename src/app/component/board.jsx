@@ -7,7 +7,7 @@ export const Board = ({
     palette,
 }) => {
     let action = React.useMemo(() => ({
-        draw(pos) { dispatchEditor({ type: 'apply', payload: Edit.draw(palette, pos) }); },
+        draw(pos, options) { dispatchEditor({ type: 'apply', payload: Edit.draw(palette, pos, options) }); },
         endDraw() { dispatchEditor({ type: 'end', payload: Flow.Draw }); },
     }), [palette, dispatchEditor]);
     return (

@@ -18,7 +18,8 @@ export class Matrix {
         return i < cells.length ? TYPES[cells[i]] : null;
     }
 
-    setCells(cellsIterator) {
+    setCells(cellsIterator, options={}) {
+        console.log(options);
         let cells = this._cellArray;
         let result = this;
 
