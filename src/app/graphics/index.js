@@ -71,6 +71,7 @@ export class BoardGraphics {
         this._canvas.addEventListener('mousedown', this._onMouseEvent);
         this._canvas.addEventListener('mouseout', this._onMouseEvent);
         window.addEventListener('mouseup', this._onMouseEvent);
+        window.addEventListener('contextmenu', (e) => { e.preventDefault(); })
     }
 
     _onMouseEvent(evt) {
@@ -80,23 +81,22 @@ export class BoardGraphics {
 
         let { pos, down } = this._cursor;
         switch (evt.type) {
-        case 'mousemove':
-        case 'mouseout':
-            {
+            case 'mousemove':
+            case 'mouseout':
                 let boundingRect = this._canvas.getBoundingClientRect();
                 let relativeX = evt.clientX - boundingRect.x;
                 let relativeY = evt.clientY - boundingRect.y;
                 pos = this._geometry.getCursorPos(relativeX, relativeY);
                 break;
-            }
 
-        case 'mousedown':
-            down = (pos !== null);
-            break;
+            case 'mousedown':
+                console.log(evt.button);
+                down = (pos !== null);
+                break;
 
-        case 'mouseup':
-            down = false;
-            break;
+            case 'mouseup':
+                down = false;
+                break;
         }
 
         if (this._cursor.down !== down) {
