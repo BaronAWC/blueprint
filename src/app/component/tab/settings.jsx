@@ -25,6 +25,14 @@ const ACTIONS = [
     { action: 'tab2',      label: 'Tab: Analysis' },
     { action: 'tab3',      label: 'Tab: Convert' },
     { action: 'tab4',      label: 'Tab: Settings' },
+    { action: 'color0',    label: 'Color: Gray' },
+    { action: 'color1',    label: 'Color: Red' },
+    { action: 'color2',    label: 'Color: Orange' },
+    { action: 'color3',    label: 'Color: Yellow' },
+    { action: 'color4',    label: 'Color: Green' },
+    { action: 'color5',    label: 'Color: Cyan' },
+    { action: 'color6',    label: 'Color: Blue' },
+    { action: 'color7',    label: 'Color: Purple' },
 ];
 
 const ms = x => `${x}ms`;
