@@ -5,7 +5,8 @@ import { Palette } from '../model/palette'
 const KEYMAP_ACTIONS = [
     'ccw', 'cw', 'del-page', 'drop', 'hold', 'left', 'lock', 'new-page',
     'next-page', 'prev-page', 'redo', 'reset', 'right', 'tab1', 'tab2', 'tab3',
-    'tab4', 'toggle', 'undo', 'flip'
+    'tab4', 'toggle', 'undo', 'flip',
+    'color0', 'color1', 'color2', 'color3', 'color4', 'color5', 'color6', 'color7'
 ];
 
 export function save(dbMap) {
