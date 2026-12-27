@@ -13,7 +13,11 @@ export const ColorPicker = React.memo(({
             <button
                 key={color}
                 className={color === palette.color ? 'selected' : null}
-                style={{ backgroundColor: skin.block[color][0] }}
+                style={{
+                    backgroundColor: skin.block[color][0],
+                    fontSize: "1rem",
+                    fontFamily: ["DejaVu Sans Mono", "monospace"]
+                }}
                 onClick={() => setPalette(p => p.setColor(color))}>
                 {keymap.getBinding(`color${i}`)?.name}
             </button>
