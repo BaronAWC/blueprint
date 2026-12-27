@@ -83,7 +83,8 @@ export const Main = ({}) => {
                 tab={tab} />
             <ColorPicker
                 setPalette={setPalette}
-                palette={palette} />
+                palette={palette}
+                keymap={keymap} />
             <Sidebar
                 dispatchControls={dispatchControls}
                 dispatchEditor={dispatchEditor}

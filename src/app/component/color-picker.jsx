@@ -6,6 +6,7 @@ const COLORS = [...'gZLOSIJT'];
 export const ColorPicker = React.memo(({
     palette,
     setPalette,
+    keymap,
 }) => (
     <section className="container color-picker">
         {COLORS.map((color, i) => (
@@ -13,7 +14,9 @@ export const ColorPicker = React.memo(({
                 key={color}
                 className={color === palette.color ? 'selected' : null}
                 style={{ backgroundColor: skin.block[color][0] }}
-                onClick={() => setPalette(p => p.setColor(color))} />
+                onClick={() => setPalette(p => p.setColor(color))}>
+                {keymap.getBinding(`color${i}`)?.name}
+            </button>
         ))}
     </section>
 ));
